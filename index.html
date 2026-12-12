@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16a34a" />
+    <title>myScheme — Government Schemes for You</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="wrap header-main" aria-label="Main navigation">
+        <a href="#home" class="logo"
+          ><img src="assets/emblem-black.svg" alt="Government of India" /><img
+            src="assets/myscheme-logo-black.svg"
+            alt="myScheme" /><img
+            class="digital-logo"
+            src="assets/digital-india-black.svg"
+            alt="Digital India"
+        /></a>
+        <a class="catalog-nav" href="#search"
+          ><span class="catalog-icon" aria-hidden="true"></span>All Schemas</a
+        >
+        <div class="searchbar">
+          <div class="wrap search-inner">
+            <img src="assets/search.svg" alt="" /><input
+              id="searchInput"
+              placeholder="Enter scheme name to search..."
+              autocomplete="off"
+            /><button id="searchSubmit" aria-label="Search">⌕</button>
+            <div id="searchResults"></div>
+          </div>
+        </div>
+        <button
+          class="mobile-search"
+          id="mobileSearch"
+          aria-label="Open scheme search"
+        >
+          ⌕
+        </button>
+        <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+        <div class="header-right">
+          <button id="language">English⌄</button
+          ><button class="theme-toggle" aria-label="Toggle theme">◐</button
+          ><button class="signin" onclick="navigate('#dashboard')">
+            Sign In →
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="banner">
+          <a
+            class="banner-link"
+            href="https://web.umang.gov.in/"
+            target="_blank"
+            rel="noreferrer"
+            ><picture
+              ><source
+                media="(max-width: 639px)"
+                srcset="assets/merger-light-mobile.webp" />
+              <img
+                src="assets/merger-light.webp"
+                alt="myScheme is now on UMANG — One Platform, Endless Opportunities"
+                class="banner-image" /></picture
+          ></a>
+        </div>
+        <div class="hero-callout">
+          <div class="hashtags">
+            <b>#GOVERNMENTSCHEMES</b><span>/</span><b>#SCHEMESFORYOU</b>
+          </div>
+        </div>
+      </section>
+      <section class="counts wrap">
+        <a href="#search"
+          ><strong>5220<span>+</span></strong
+          ><span>Total Schemes <b>→</b></span></a
+        ><a href="#search"
+          ><strong>740<span>+</span></strong
+          ><span>Central Schemes <b>→</b></span></a
+        ><a href="#search"
+          ><strong>4470<span>+</span></strong
+          ><span>States/UTs Schemes <b>→</b></span></a
+        >
+      </section>
+      <section class="categories-section" id="explore">
+        <div class="wrap">
+          <div class="tabs">
+            <button class="tab active" data-tab="categories">Categories</button
+            ><button class="tab" data-tab="states">States/UTs</button
+            ><button class="tab" data-tab="ministries">
+              Central Ministries
+            </button>
+          </div>
+          <div class="category-layout">
+            <div class="category-title">
+              <h2>
+                Find schemes based<br />on
+                <span id="categoryWord">categories</span>
+              </h2>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+          </div>
+          <img src="assets/blue-bg-shape.png" class="shape" alt="" />
+        </div>
+      </section>
+      <section class="how wrap">
+        <div class="center-title">
+          <span>How it works</span>
+          <h2>Easy steps to apply<br />for Government Schemes</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <div class="step-art">
+              <img src="assets/check.svg" alt="" width="62" height="62" />
+            </div>
+            <h3>Enter Details</h3>
+            <p>Start by entering your basic details!</p>
+          </article>
+          <div class="dotted-arrow">••••••••›</div>
+          <article>
+            <div class="step-art">
+              <img src="assets/search.svg" alt="" width="62" height="62" />
+            </div>
+            <h3>Search</h3>
+            <p>Our search engine will find the relevant schemes!</p>
+          </article>
+          <div class="dotted-arrow">••••••••›</div>
+          <article>
+            <div class="step-art">
+              <img src="assets/apply.svg" alt="" width="62" height="62" />
+            </div>
+            <h3>Select &amp; Apply</h3>
+            <p>Select and apply for the best suited scheme</p>
+          </article>
+        </div>
+      </section>
+      <section class="about">
+        <div class="wrap about-inner">
+          <div class="about-copy">
+            <h2>About</h2>
+            <p>
+              myScheme is a National Platform that aims to offer one-stop search
+              and discovery of the Government schemes.
+            </p>
+            <p>
+              It provides an innovative, technology-based solution to discover
+              scheme information based upon the eligibility of the citizen.
+            </p>
+            <p>
+              The platform helps the citizen to find the right Government
+              schemes for them. It also guides on how to apply for different
+              Government schemes. Thus no need to visit multiple Government
+              websites.
+            </p>
+            <a href="#about">View More <b>→</b></a>
+          </div>
+          <img
+            src="assets/yt_about.jpg"
+            class="about-video"
+            alt="Video about myScheme"
+          />
+        </div>
+      </section>
+      <section class="featured wrap" id="scheme-section" hidden>
+        <div class="center-title">
+          <span>Explore opportunities</span>
+          <h2>Government Schemes</h2>
+        </div>
+        <div class="scheme-filters">
+          <button class="selected">All schemes</button><button>Central</button
+          ><button>State/UT</button>
+        </div>
+        <div class="scheme-list" id="schemeList"></div>
+        <button class="all-schemes" onclick="toast('Showing popular schemes')">
+          View all schemes <span>→</span>
+        </button>
+      </section>
+      <section class="faq-section" id="faq">
+        <div class="wrap faq-layout">
+          <img
+            class="faq-illustration"
+            src="assets/questions.svg"
+            alt=""
+            loading="lazy"
+          />
+          <div>
+            <div class="center-title">
+              <span>Frequently Asked Questions</span>
+              <h2>
+                Checkout our knowledge base<br />for some of your answers!
+              </h2>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>
+                  What is myScheme, and how is it different from other
+                  government portals?<b>+</b>
+                </summary>
+                <p>
+                  myScheme is a national platform for accessing a wide range of
+                  government schemes from both the Central &amp; State/UT
+                  Governments. It is a one-stop platform for search &amp;
+                  discovery of government schemes based on demographic details.
+                  Unlike traditional government portals, myScheme brings
+                  together schemes from the Central Government, State
+                  Governments, and Union Territories on a single platform and
+                  helps users find relevant schemes based on their eligibility.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  How will myScheme help common citizens?<b>+</b>
+                </summary>
+                <p>
+                  The myScheme platform simplifies access to government schemes
+                  by enabling citizens to discover relevant schemes in one
+                  place, eliminating the need to visit multiple departmental
+                  websites or review extensive scheme guidelines to check their
+                  eligibility.
+                </p>
+              </details>
+              <details>
+                <summary>How does myScheme work?<b>+</b></summary>
+                <p>
+                  Enter basic details, explore the schemes that may suit your
+                  profile, then review eligibility and application details.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  What is the procedure for knowing the right scheme on the
+                  myScheme platform?<b>+</b>
+                </summary>
+                <p>
+                  Begin with Find Schemes For You and enter demographic details
+                  such as age, gender, income level and category. The platform
+                  shows relevant schemes based on your profile.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  What information about a particular scheme can I find on
+                  myScheme?<b>+</b>
+                </summary>
+                <p>
+                  Eligibility criteria, benefits offered, application procedure,
+                  required documents and scheme FAQs.
+                </p>
+              </details>
+              <a class="faq-more" href="#faqs">View More <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-main">
+          <div class="footer-identity">
+            <img src="assets/myscheme-logo-white.svg" alt="myScheme" />
+            <p>
+              A one-stop platform to discover<br />Government schemes for you.
+            </p>
+            <a class="social" href="#social-connect"
+              >Connect on Social Media　◉　◎</a
+            >
+            <div class="partner-logos">
+              <img
+                src="assets/digital-india-black.svg"
+                alt="Digital India"
+              /><img src="assets/emblem-black.svg" alt="Government of India" />
+            </div>
+            <p class="powered">
+              Powered by Digital India Corporation (DIC)<br />Ministry of
+              Electronics &amp; IT (MeitY), Government of India
+            </p>
+          </div>
+          <div class="foot-col">
+            <b>Quick Links</b><a href="#about">About Us</a
+            ><a href="#contact">Contact Us</a
+            ><a href="#screen-reader">Screen Reader</a
+            ><a href="#accessibility-statement">Accessibility Statement</a
+            ><a href="#faqs">Frequently Asked Questions</a
+            ><a href="#disclaimer">Disclaimer</a
+            ><a href="#terms-conditions">Terms &amp; Conditions</a
+            ><a href="#dashboard">Dashboard</a>
+          </div>
+          <div class="foot-col footer-partners">
+            <b>Useful Links</b
+            ><a
+              href="https://www.digitalindia.gov.in/"
+              target="_blank"
+              rel="noreferrer"
+              ><img src="assets/footer-di.png" alt="Digital India" /></a
+            ><a
+              href="https://www.digilocker.gov.in/"
+              target="_blank"
+              rel="noreferrer"
+              ><img src="assets/footer-digilocker.png" alt="DigiLocker" /></a
+            ><a
+              href="https://web.umang.gov.in/"
+              target="_blank"
+              rel="noreferrer"
+              ><img src="assets/footer-umang.png" alt="UMANG" /></a
+            ><a
+              href="https://www.india.gov.in/"
+              target="_blank"
+              rel="noreferrer"
+              ><img
+                src="assets/footer-indiaGov.png"
+                alt="National Portal of India" /></a
+            ><a href="https://www.mygov.in/" target="_blank" rel="noreferrer"
+              ><img src="assets/footer-myGov.png" alt="myGov" /></a
+            ><a href="https://data.gov.in/" target="_blank" rel="noreferrer"
+              ><img
+                src="assets/footer-dataGov.png"
+                alt="Open Government Data" /></a
+            ><a href="https://igod.gov.in/" target="_blank" rel="noreferrer"
+              ><img
+                src="assets/footer-igod.png"
+                alt="Integrated Government Online Directory"
+            /></a>
+          </div>
+          <div class="foot-col contact" id="contact">
+            <b>Get in touch</b>
+            <p>
+              4th Floor, NeGD, Electronics Niketan, 6 CGO Complex, Lodhi Road,
+              New Delhi - 110003, India
+            </p>
+            <p>support-myscheme[at]digitalindia[dot]gov[dot]in</p>
+            <p>(011) 24303714<br />9:00 AM to 5:30 PM</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          © 2026　myScheme | Last Updated On : 18/09/2026 | v-3.1.27
+          <span>Government of India</span>
+        </div>
+      </div>
+    </footer>
+    <section class="finder-page" id="finderPage" hidden>
+      <div class="wrap finder-wrap">
+        <a href="#home" class="back-home" onclick="hideFinder()"
+          >← Back to home</a
+        >
+        <h1>Help us find the best schemes for you</h1>
+        <div class="form-card">
+          <div id="formBody"></div>
+          <div class="form-controls">
+            <button class="reset-form" onclick="resetForm()">
+              ↻　Reset Form
+            </button>
+            <div>
+              <button class="prev-step" id="prevStep" onclick="prevQuestion()">
+                ← Previous</button
+              ><button class="next-step" id="nextStep" onclick="nextQuestion()">
+                Next　→
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
